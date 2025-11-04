@@ -84,8 +84,7 @@ function App() {
         <div style={{ backgroundColor: "white", borderRadius: "16px", padding: "60px", width: "100%", maxWidth: "600px", boxShadow: "0 4px 20px rgba(0,0,0,0.1)", textAlign: "center", fontSize: "clamp(16px, 4vw, 20px)", lineHeight: "1.8" }}>
           <h1 style={{ fontSize: "clamp(24px, 6vw, 36px)", marginBottom: "20px", wordBreak: "keep-all" }}>🌍 퀴즈 보드게임</h1>
           <p style={{ marginBottom: "32px" }}>
-            문제는 총 <strong>20문제</strong>이며, 모두 <strong>랜덤</strong>으로 출제됩니다.<br />
-            문제는 객관식 또는 OX 형식입니다.<br />
+            문제는 총 <strong>9문제</strong>이며, 모두 <strong>랜덤</strong>으로 출제됩니다.<br />
             <strong>틀리면 처음부터 다시 시작!</strong><br />
             걸린 시간도 측정됩니다 ⏱
           </p>
@@ -116,6 +115,7 @@ function App() {
     );
   }
 
+  // 🔽 🔽 🔽 메인 퀴즈 화면 (문제 표시 부분 강조 처리 포함)
   return (
     <div style={{ width: "100vw", height: "100vh", display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: "#fdfdfd", position: "relative" }}>
       {showFeedback?.includes("틀렸습니다") && (
@@ -132,12 +132,56 @@ function App() {
         <p style={{ fontWeight: "600", marginBottom: "12px" }}>
           {currentIndex + 1} / {shuffledQuestions.length}번 문제
         </p>
-        <p style={{ marginBottom: "20px", wordBreak: "keep-all" }}>{current.question}</p>
 
+        {/* 🔽 질문 강조 영역 */}
+        {current.question.includes("→") ? (
+          <>
+            <p
+              style={{
+                fontWeight: "bold",
+                fontSize: "clamp(20px, 5vw, 28px)",
+                marginBottom: "16px",
+                textAlign: "center",
+                wordBreak: "keep-all"
+              }}
+            >
+              {current.question.split("→")[0].trim()}
+            </p>
+            <div
+              style={{
+                backgroundColor: "#f0f8ff",
+                border: "2px solid #007bff",
+                borderRadius: "12px",
+                padding: "18px",
+                fontSize: "clamp(28px, 8vw, 40px)",
+                fontWeight: "bold",
+                color: "#007bff",
+                marginBottom: "32px",
+                textAlign: "center",
+                wordBreak: "keep-all"
+              }}
+            >
+              {current.question.split("→")[1].trim()}
+            </div>
+          </>
+        ) : (
+          <p
+            style={{
+              marginBottom: "20px",
+              fontSize: "clamp(18px, 5vw, 24px)",
+              wordBreak: "keep-all"
+            }}
+          >
+            {current.question}
+          </p>
+        )}
+
+        {/* 이미지 */}
         {current.image && (
           <img src={current.image} alt="문제 이미지" style={{ width: "100%", maxHeight: "300px", objectFit: "contain", marginBottom: "24px", borderRadius: "12px", border: "1px solid #ccc" }} />
         )}
 
+        {/* 객관식 or OX */}
         {current.type === "choice" ? (
           current.choices.map((choice, idx) => (
             <button
